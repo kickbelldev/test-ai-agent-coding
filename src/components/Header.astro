@@ -1,0 +1,141 @@
+---
+// No props needed for Header
+---
+
+<header
+  class="border-b border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800"
+>
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <div class="flex items-center">
+        <a
+          href="/"
+          class="text-xl font-bold text-gray-900 transition-colors hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+        >
+          Blog
+        </a>
+      </div>
+
+      <nav class="hidden space-x-8 md:flex">
+        <a
+          href="/"
+          class="rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
+        >
+          Home
+        </a>
+        <a
+          href="/posts"
+          class="rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
+        >
+          Posts
+        </a>
+        <a
+          href="/tags"
+          class="rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
+        >
+          Tags
+        </a>
+        <a
+          href="/about"
+          class="rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
+        >
+          About
+        </a>
+      </nav>
+
+      <button
+        id="mobile-menu-toggle"
+        class="inline-flex items-center justify-center rounded-md p-2 text-gray-700 hover:bg-gray-100 hover:text-blue-600 focus:ring-2 focus:ring-blue-500 focus:outline-none focus:ring-inset md:hidden dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-blue-400"
+        aria-expanded="false"
+      >
+        <span class="sr-only">Open main menu</span>
+        <svg
+          id="menu-open-icon"
+          class="h-6 w-6"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width={2}
+            d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg
+          id="menu-close-icon"
+          class="hidden h-6 w-6"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width={2}
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden">
+    <div
+      class="space-y-1 border-t border-gray-200 bg-white px-2 pt-2 pb-3 sm:px-3 dark:border-gray-700 dark:bg-gray-800"
+    >
+      <a
+        href="/"
+        class="block rounded-md px-3 py-2 text-base font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
+      >
+        Home
+      </a>
+      <a
+        href="/posts"
+        class="block rounded-md px-3 py-2 text-base font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
+      >
+        Posts
+      </a>
+      <a
+        href="/tags"
+        class="block rounded-md px-3 py-2 text-base font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
+      >
+        Tags
+      </a>
+      <a
+        href="/about"
+        class="block rounded-md px-3 py-2 text-base font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
+      >
+        About
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleButton = document.getElementById('mobile-menu-toggle')
+    const mobileMenu = document.getElementById('mobile-menu')
+    const openIcon = document.getElementById('menu-open-icon')
+    const closeIcon = document.getElementById('menu-close-icon')
+
+    if (toggleButton && mobileMenu && openIcon && closeIcon) {
+      toggleButton.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden')
+
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden')
+          openIcon.classList.add('hidden')
+          closeIcon.classList.remove('hidden')
+          toggleButton.setAttribute('aria-expanded', 'true')
+        } else {
+          mobileMenu.classList.add('hidden')
+          openIcon.classList.remove('hidden')
+          closeIcon.classList.add('hidden')
+          toggleButton.setAttribute('aria-expanded', 'false')
+        }
+      })
+    }
+  })
+</script>

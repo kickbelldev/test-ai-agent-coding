@@ -1,0 +1,143 @@
+---
+import TagPill from './TagPill.astro'
+
+export interface Props {
+  title: string
+  excerpt?: string
+  publishDate?: string
+  author?: string
+  readingTime?: string
+  tags?: string[]
+  slug: string
+  image?: string
+  imageAlt?: string
+}
+
+const {
+  title,
+  excerpt,
+  publishDate,
+  author,
+  readingTime,
+  tags = [],
+  slug,
+  image,
+  imageAlt = '',
+} = Astro.props
+
+const formattedDate = publishDate
+  ? new Date(publishDate).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    })
+  : ''
+---
+
+<article
+  class="rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow duration-200 hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
+>
+  <!-- Image -->
+  {
+    image && (
+      <div class="aspect-video w-full overflow-hidden rounded-t-lg">
+        <img
+          src={image}
+          alt={imageAlt}
+          class="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+        />
+      </div>
+    )
+  }
+
+  <div class="p-6">
+    <!-- Tags -->
+    {
+      tags.length > 0 && (
+        <div class="mb-3 flex flex-wrap gap-2">
+          {tags.slice(0, 3).map((tag) => (
+            <TagPill tag={tag} variant="small" />
+          ))}
+          {tags.length > 3 && (
+            <span class="px-2 py-1 text-xs text-gray-500 dark:text-gray-400">
+              +{tags.length - 3} more
+            </span>
+          )}
+        </div>
+      )
+    }
+
+    <!-- Title -->
+    <h3
+      class="mb-3 line-clamp-2 text-xl font-semibold text-gray-900 dark:text-white"
+    >
+      <a
+        href={`/posts/${slug}`}
+        class="transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+      >
+        {title}
+      </a>
+    </h3>
+
+    <!-- Excerpt -->
+    {
+      excerpt && (
+        <p class="mb-4 line-clamp-3 leading-relaxed text-gray-600 dark:text-gray-400">
+          {excerpt}
+        </p>
+      )
+    }
+
+    <!-- Meta information -->
+    <div
+      class="mb-4 flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400"
+    >
+      {
+        author && (
+          <span class="flex items-center">
+            <svg class="mr-1 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+            </svg>
+            {author}
+          </span>
+        )
+      }
+
+      {
+        formattedDate && (
+          <span class="flex items-center">
+            <svg class="mr-1 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
+            </svg>
+            {formattedDate}
+          </span>
+        )
+      }
+
+      {
+        readingTime && (
+          <span class="flex items-center">
+            <svg class="mr-1 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.7L16.2,16.2Z" />
+            </svg>
+            {readingTime}
+          </span>
+        )
+      }
+    </div>
+
+    <!-- Read more link -->
+    <div class="flex items-center justify-between">
+      <a
+        href={`/posts/${slug}`}
+        class="inline-flex items-center text-sm font-medium text-blue-600 transition-colors hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+      >
+        Read more
+        <svg class="ml-1 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4v-2z"
+          ></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>

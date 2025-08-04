@@ -1,0 +1,38 @@
+---
+export interface Props {
+  tag: string
+  variant?: 'default' | 'small' | 'large'
+  clickable?: boolean
+}
+
+const { tag, variant = 'default', clickable = true } = Astro.props
+
+const baseClasses =
+  'inline-flex items-center font-medium rounded-full transition-colors'
+
+const variantClasses = {
+  small: 'px-2 py-1 text-xs',
+  default: 'px-3 py-1 text-sm',
+  large: 'px-4 py-2 text-base',
+}
+
+const colorClasses = clickable
+  ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 hover:bg-blue-200 dark:hover:bg-blue-800'
+  : 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200'
+
+const className = `${baseClasses} ${variantClasses[variant]} ${colorClasses}`
+---
+
+{
+  clickable ? (
+    <a
+      href={`/tags/${tag.toLowerCase()}`}
+      class={className}
+      aria-label={`View posts tagged with ${tag}`}
+    >
+      #{tag}
+    </a>
+  ) : (
+    <span class={className}>#{tag}</span>
+  )
+}
