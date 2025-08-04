@@ -1,0 +1,193 @@
+---
+import BaseLayout from './BaseLayout.astro'
+
+export interface Props {
+  title?: string
+  description?: string
+  publishDate?: string
+  tags?: string[]
+  author?: string
+  readingTime?: string
+  heroImage?: string
+  heroAlt?: string
+}
+
+const {
+  title = 'Blog Post',
+  description = 'A blog post',
+  publishDate,
+  tags = [],
+  author,
+  readingTime,
+  heroImage,
+  heroAlt = '',
+} = Astro.props
+
+const formattedDate = publishDate
+  ? new Date(publishDate).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
+  : ''
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Article Header -->
+    <header class="mb-8">
+      <!-- Hero Image -->
+      {
+        heroImage && (
+          <div class="mb-8 overflow-hidden rounded-lg">
+            <img
+              src={heroImage}
+              alt={heroAlt}
+              class="h-64 w-full object-cover md:h-96"
+            />
+          </div>
+        )
+      }
+
+      <!-- Title -->
+      <h1
+        class="mb-4 text-3xl leading-tight font-bold text-gray-900 md:text-4xl lg:text-5xl dark:text-white"
+      >
+        {title}
+      </h1>
+
+      <!-- Meta information -->
+      <div
+        class="mb-6 flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-400"
+      >
+        {
+          author && (
+            <span class="flex items-center">
+              <svg class="mr-1 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
+              {author}
+            </span>
+          )
+        }
+
+        {
+          formattedDate && (
+            <span class="flex items-center">
+              <svg class="mr-1 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
+              </svg>
+              {formattedDate}
+            </span>
+          )
+        }
+
+        {
+          readingTime && (
+            <span class="flex items-center">
+              <svg class="mr-1 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.7L16.2,16.2Z" />
+              </svg>
+              {readingTime}
+            </span>
+          )
+        }
+      </div>
+
+      <!-- Tags -->
+      {
+        tags.length > 0 && (
+          <div class="mb-6 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <a
+                href={`/tags/${tag.toLowerCase()}`}
+                class="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-800 transition-colors hover:bg-blue-200 dark:bg-blue-900 dark:text-blue-200 dark:hover:bg-blue-800"
+              >
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    <!-- Article Content -->
+    <div class="prose prose-gray dark:prose-invert prose-lg max-w-none">
+      <slot />
+    </div>
+
+    <!-- Article Footer -->
+    <footer class="mt-12 border-t border-gray-200 pt-8 dark:border-gray-700">
+      <!-- Tags again for easy navigation -->
+      {
+        tags.length > 0 && (
+          <div class="mb-6">
+            <h3 class="mb-3 text-lg font-semibold text-gray-900 dark:text-white">
+              Tagged with:
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <a
+                  href={`/tags/${tag.toLowerCase()}`}
+                  class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
+      <!-- Share buttons -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <span class="text-sm text-gray-600 dark:text-gray-400"
+            >Share this post:</span
+          >
+          <div class="flex space-x-2">
+            <a
+              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(Astro.url.href)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gray-400 transition-colors hover:text-blue-500"
+              aria-label="Share on Twitter"
+            >
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"
+                ></path>
+              </svg>
+            </a>
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(Astro.url.href)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gray-400 transition-colors hover:text-blue-600"
+              aria-label="Share on LinkedIn"
+            >
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                ></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Back to posts link -->
+        <a
+          href="/posts"
+          class="inline-flex items-center text-sm text-blue-600 transition-colors hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+        >
+          <svg class="mr-1 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"
+            ></path>
+          </svg>
+          Back to posts
+        </a>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import Header from '@/components/Header.astro'
+import Footer from '@/components/Footer.astro'
+
+import '@/styles/global.css'
+
+export interface Props {
+  title?: string
+  description?: string
+}
+
+const { title = 'Blog', description = 'A tag-based blog built with Astro' } =
+  Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body
+    class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100"
+  >
+    <div class="flex min-h-screen flex-col">
+      <Header />
+      <main class="flex-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>
